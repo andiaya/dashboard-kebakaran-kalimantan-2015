@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebakaran Hutan 2015 dan Perubahan Tutupan Lahan di Kalimantan</title>
+<meta name="description" content="Pemanfaatan data penginderaan jauh dan algoritma clustering untuk menganalisis dampak kebakaran hutan 2015 terhadap perubahan tutupan lahan di Kalimantan.">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="cerita">
+
+<nav class="nav">
+  <div class="judul">Kebakaran 2015 dan Tutupan Lahan Kalimantan</div>
+  <div class="tab-nav"><a href="index.html" class="aktif">Cerita</a><a href="geoportal.html">Geoportal</a></div>
+</nav>
+
+<!-- ============ SAMPUL ============ -->
+<header class="sampul">
+  <div id="peta-sampul"></div>
+  <div class="kartu-judul">
+    <div class="label">GeoAI: Studi kasus Pulau Kalimantan</div>
+    <h1>Pemanfaatan Data Penginderaan Jauh dan Algoritma Clustering untuk Menganalisis Dampak Kebakaran Hutan 2015 terhadap Perubahan Tutupan Lahan di Kalimantan</h1>
+    <p class="subjudul">Pengelompokan titik api VIIRS 2015 dengan DBSCAN dan analisis transisi tutupan lahan GLC-FCS30D 2014–2016–2020 di dalam kluster, di sekitar kluster, dan di zona kontrol.</p>
+    <div class="penulis">Kelompok 4, Desember 2026</div>
+  </div>
+  <div class="gulir">Scroll ke bawah</div>
+</header>
+
+<!-- ============ LATAR BELAKANG ============ -->
+<section class="narasi" id="latar">
+  <div class="bab-label">Pendahuluan</div>
+  <h2>Latar Belakang</h2>
+  <p>Kebakaran hutan dan lahan di Kalimantan pada tahun 2015 merupakan salah satu kejadian terburuk yang pernah tercatat di Indonesia (Rezainy dkk., 2020). Data Kementerian Kehutanan mencatat luas indikasi kebakaran di Pulau Kalimantan pada tahun tersebut sebesar 957.725 ha, nilai tertinggi pada periode 2015–2026. Kebakaran ini terjadi ketika kekeringan akibat El Niño yang kuat bertemu dengan penggunaan api untuk pembukaan lahan dan pengeringan gambut (Dennis dkk., 2005; Sloan dkk., 2017). Ekosistem gambut yang mengering mudah tersulut dan sulit dipadamkan (Kumalawati dkk., 2023).</p>
+  <p>Perubahan tutupan lahan berkaitan dengan kebakaran hutan melalui proses multi-tahun, karena kebakaran dan deforestasi berinteraksi secara langsung (Adrianto dkk., 2019). Hubungan dua arah ini membuat tutupan lahan yang muncul sesudah kebakaran 2015 penting untuk dipetakan, baik sebagai jalur pemulihan alami maupun sebagai jalur konversi menjadi lahan budidaya. Kajian terintegrasi yang menghubungkan lokasi kebakaran 2015 dengan lintasan tutupan lahan sesudah kebakaran di seluruh Kalimantan masih terbatas. Penelitian ini mengelompokkan titik api VIIRS 2015 dengan DBSCAN, lalu membandingkan perubahan tutupan lahan di dalam kluster, di sekitar kluster, dan di zona kontrol.</p>
+  <div class="angka-besar">
+    <div><b class="isi" data-isi="n_titik">–</b><span>titik api VIIRS 2015 setelah penyaringan</span></div>
+    <div><b class="isi" data-isi="n_kluster">–</b><span>kluster DBSCAN (ε <span class="isi" data-isi="eps">–</span> m, MinPts <span class="isi" data-isi="minpts">–</span>)</span></div>
+    <div><b>957.725 ha</b><span>luas indikasi kebakaran Kalimantan 2015 (Kementerian Kehutanan)</span></div>
+  </div>
+
+  <h3>Rumusan Masalah dan Tujuan</h3>
+  <p>Empat rumusan masalah yang dijawab adalah sebagai berikut:</p>
+  <ol>
+    <li>Bagaimana pola sebaran spasial dan pengelompokan titik api VIIRS tahun 2015 di Kalimantan?</li>
+    <li>Bagaimana perubahan tutupan lahan di dalam dan sekitar kluster titik api pada periode 2014–2016?</li>
+    <li>Bagaimana alih fungsi tutupan lahan lanjutan di area tersebut pada periode 2016–2020?</li>
+    <li>Bagaimana keterkaitan spasial antara kedekatan terhadap kluster titik api dan besarnya perubahan atau alih fungsi tutupan lahan?</li>
+  </ol>
+  <p>Tujuan penelitian mengikuti keempat pertanyaan tersebut, yaitu mengidentifikasi pola kluster titik api 2015, menganalisis perubahan tutupan lahan 2014–2016, mengevaluasi alih fungsi lanjutan 2016–2020, dan menguji keterkaitan spasial antara jarak ke kluster dan kehilangan hutan. Hipotesis nol (H0) menyatakan tidak ada perbedaan persentase kehilangan hutan antara zona kluster dan zona kontrol, sedangkan hipotesis alternatif (Ha) menyatakan kehilangan hutan di zona kluster lebih tinggi.</p>
+</section>
+
+<!-- ============ DATA DAN METODE (sidecar) ============ -->
+<section class="sidecar" id="metode">
+  <div class="kolom-narasi">
+    <div class="kepala">
+      <div class="bab-label">Metodologi</div>
+      <h2>Data dan Metode</h2>
+      <p class="isi-p" style="font-family:var(--serif);font-size:18px;line-height:1.7">Seluruh tahapan analisis dijalankan dalam satu notebook Python di Google Colab yang terhubung dengan Google Earth Engine (GEE) dan Google Drive (Gorelick dkk., 2017). Wilayah studi dipecah menjadi tile 1° × 1° agar sesuai dengan batas memori Google Colab versi gratis, dan hasil setiap tile disimpan sebagai cache. Perhitungan luas dan jarak menggunakan proyeksi Albers Equal Area yang dipusatkan di Kalimantan.</p>
+    </div>
+    <div class="langkah" data-langkah="api">
+      <h3>Titik api VIIRS 2015</h3>
+      <p>Data titik api aktif berasal dari sensor Visible Infrared Imaging Radiometer Suite (VIIRS) 375 m pada satelit Suomi NPP untuk periode 1 Januari–31 Desember 2015 (Schroeder dkk., 2014). Titik dengan tingkat kepercayaan nominal atau high dan bertipe 0 (dugaan kebakaran vegetasi) dipertahankan, sedangkan deteksi berkeyakinan rendah, gunung api, dan sumber panas statis dikeluarkan. Sesudah penyaringan dan pemotongan dengan batas Kalimantan, tersisa <span class="isi" data-isi="n_titik">–</span> titik.</p>
+      <p>Jumlah titik memuncak pada <span class="isi" data-isi="bulan_puncak">–</span> dengan <span class="isi" data-isi="n_puncak">–</span> titik.</p>
+      <div class="grafik-kecil"><canvas id="g-cerita-bulan"></canvas></div>
+    </div>
+    <div class="langkah" data-langkah="kluster">
+      <h3>Pengelompokan DBSCAN</h3>
+      <p>DBSCAN mendefinisikan kluster melalui radius lingkungan ε dan jumlah minimum titik MinPts di dalam radius tersebut (Ester dkk., 1996). Metode ini dipilih karena kebakaran mengikuti bentuk lanskap seperti kubah gambut, tepi kanal, dan batas konsesi, jumlah kejadian tidak diketahui di awal analisis, dan titik api terisolasi perlu dipisahkan sebagai noise.</p>
+      <p>Parameter ε = <span class="isi" data-isi="eps">–</span> m dan MinPts = <span class="isi" data-isi="minpts">–</span> menghasilkan <span class="isi" data-isi="n_kluster">–</span> kluster dengan <span class="isi" data-isi="pct_noise">–</span>% titik sebagai noise. Setiap kluster diubah menjadi poligon melalui buffer ε/2 di sekitar titik anggota.</p>
+    </div>
+    <div class="langkah" data-langkah="zona">
+      <h3>Zona analisis</h3>
+      <p>Poligon kluster menjadi dasar lima buffer jarak selebar 2 km hingga radius 10 km, serta zona kontrol yang berjarak lebih dari 10 km dari kluster. Zona kontrol diperlukan karena Kalimantan telah mengalami deforestasi sebelum 2015 (Gaveau dkk., 2016).</p>
+      <p>Zona kluster mencakup <span class="isi" data-isi="luas_kluster">–</span> juta ha.</p>
+    </div>
+    <div class="langkah" data-langkah="transisi">
+      <h3>Transisi tutupan lahan GLC-FCS30D</h3>
+      <p>Tutupan lahan tahun 2014, 2016, dan 2020 diambil dari GLC-FCS30D, produk global resolusi 30 m dengan 35 subkelas dan akurasi keseluruhan 80,88% (Zhang dkk., 2024). Subkelas direklasifikasi menjadi delapan kelas, lalu setiap piksel diberi kode transisi dua digit dan kode lintasan tiga waktu.</p>
+      <p>Peta di samping menampilkan modus kategori transisi 2014–2016 pada sel berukuran sekitar 550 m.</p>
+    </div>
+    <div class="langkah" data-langkah="hilang">
+      <h3>Uji asosiasi spasial</h3>
+      <p>Persentase hutan awal yang hilang dibandingkan antara zona kluster, setiap buffer, dan zona kontrol dengan uji chi-square 2 × 2 dan rasio odds (OR) pada taraf nyata α = 0,05. Pada 20.000 piksel sampel hutan, korelasi Spearman dan regresi logistik menguji penurunan kehilangan hutan seiring jarak ke kluster.</p>
+      <p>Uji ketahanan menambahkan galat baku klaster-blok 5 km, kovariat gambut, elevasi, lereng, tutupan pohon 2000, dan jarak ke jalan, serta coarsened exact matching (CEM) (Iacus dkk., 2012).</p>
+    </div>
+    <div class="langkah" data-langkah="validasi">
+      <h3>Validasi peta transisi</h3>
+      <p>Ketelitian peta transisi dinilai dengan 200 titik acak terstratifikasi, yaitu 50 titik untuk setiap kelas hutan tetap (11), hutan → rumput/veg. jarang (13), hutan → budidaya (14), dan hutan → lahan basah (15). Setiap titik ditafsirkan pada panel komposit median Landsat 8 musim kemarau 2014 dan 2016.</p>
+      <p>Model bahasa-visual (VLM) Claude membantu penafsiran, dan label VLM diverifikasi terhadap label penulis pada subset emas (Anthropic, 2026). Luas terkoreksi galat peta dihitung dengan estimator Olofsson dkk. (2014).</p>
+    </div>
+  </div>
+  <div class="media">
+    <div class="peta" id="peta-metode"></div>
+    <div class="legenda-cerita" id="leg-metode"></div>
+  </div>
+</section>
+
+<!-- ============ IMPLEMENTASI ============ -->
+<section class="narasi" id="implementasi">
+  <div class="bab-label">Metodologi</div>
+  <h2>Implementasi Model dan Sistem GeoAI</h2>
+  <p>Pengelompokan titik api termasuk pembelajaran mesin tak terawasi (unsupervised learning) karena tidak memerlukan data berlabel (Jain, 2010). DBSCAN dijalankan pada <span class="isi" data-isi="n_titik">–</span> titik dalam proyeksi meter dengan indeks cKDTree yang dihitung per potongan agar hemat memori. Raster tutupan lahan 30 m dan statistik zonal diolah di GEE, sehingga data berukuran besar tidak perlu diunduh.</p>
+  <div class="alur">
+    <div><b>1. Data</b>VIIRS 375 m, GLC-FCS30D, Hansen GFC, MCD64A1, Landsat 8</div>
+    <div><b>2. Pengelompokan</b>DBSCAN, sensitivitas ε dan MinPts, ARI, HDBSCAN</div>
+    <div><b>3. Analisis zonal</b>Transisi, chi-square, OR, regresi logistik, CEM, Moran's I</div>
+    <div><b>4. Validasi</b>200 titik, panel Landsat, VLM, estimator Olofsson</div>
+  </div>
+  <p>Kestabilan parameter diperiksa dengan sensitivitas terhadap empat nilai ε dan tiga nilai MinPts, serta dengan Adjusted Rand Index (ARI) antarpartisi (Hubert &amp; Arabie, 1985). Jumlah kluster turun tajam ketika ε dinaikkan dari 1.000 m menjadi 3.000 m pada setiap nilai MinPts (Gambar 1).</p>
+  <figure class="figur"><div class="wadah"><canvas id="g-cerita-sens"></canvas></div>
+    <figcaption>Gambar 1. Jumlah kluster DBSCAN untuk kombinasi ε dan MinPts di seluruh Kalimantan. Titik merah menandai parameter terpilih. Sumber: hasil pengolahan.</figcaption></figure>
+  <p>Geoportal menyediakan demo DBSCAN yang menjalankan algoritma yang sama di browser pada tiga area di sekitar kluster terbesar. Pengaruh ε dan MinPts terhadap jumlah kluster, proporsi noise, dan kesesuaian dengan hasil notebook (ARI) dapat diamati langsung pada demo tersebut.</p>
+  <p><a class="tombol" href="geoportal.html#dbscan">Buka demo DBSCAN</a></p>
+</section>
+
+<!-- ============ HASIL (sidecar) ============ -->
+<section class="sidecar" id="hasil">
+  <div class="kolom-narasi">
+    <div class="kepala">
+      <div class="bab-label">Hasil dan Pembahasan</div>
+      <h2>Hasil</h2>
+    </div>
+    <div class="langkah" data-langkah="h-pola">
+      <h3>Titik api 2015 mengelompok di bagian barat, selatan, dan timur Kalimantan</h3>
+      <p>Kluster titik api terkonsentrasi kuat di wilayah barat hingga barat daya, selatan hingga tenggara, serta timur Kalimantan, sedangkan wilayah tengah dan utara didominasi kluster kecil yang terfragmentasi. Sepuluh kluster terbesar memuat <span class="isi" data-isi="pct_top10">–</span>% titik. Kluster tersebut mencakup <span class="isi" data-isi="pct_bakar_kluster">–</span>% luas terbakar MODIS MCD64A1 tahun 2015 (Giglio dkk., 2018).</p>
+      <p>Lonjakan titik api pada September dan Oktober 2015 sejalan dengan respons nonlinier kebakaran Indonesia terhadap kekeringan El Niño (Field dkk., 2016).</p>
+    </div>
+    <div class="langkah" data-langkah="h-1416">
+      <h3>Kehilangan hutan 2014–2016 tertinggi di dalam kluster dan menurun menjauhi kluster</h3>
+      <p>Pada periode 2014–2016, kehilangan hutan mencapai <span class="isi" data-isi="h_kl_1416">–</span>% di zona kluster, turun menjadi <span class="isi" data-isi="h_b1_1416">–</span>% pada buffer 0–2 km dan <span class="isi" data-isi="h_b5_1416">–</span>% pada buffer 8–10 km, dibandingkan <span class="isi" data-isi="h_ko_1416">–</span>% di zona kontrol. Odds kehilangan hutan di kluster sekitar <span class="isi" data-isi="or_kl_1416">–</span> kali odds di zona kontrol.</p>
+      <p>Penurunan curam tepat di luar batas kluster konsisten dengan batas penetrasi api sekitar 2 km ke dalam tepi hutan yang dilaporkan Nikonovas dkk. (2020).</p>
+      <div class="grafik-kecil"><canvas id="g-cerita-zona"></canvas></div>
+    </div>
+    <div class="langkah" data-langkah="h-1620">
+      <h3>Alih fungsi 2016–2020 meluas ke buffer di sekitar kluster</h3>
+      <p>Pada periode 2016–2020, kehilangan hutan di zona kluster turun menjadi <span class="isi" data-isi="h_kl_1620">–</span>% (OR <span class="isi" data-isi="or_kl_1620">–</span>) terhadap <span class="isi" data-isi="h_ko_1620">–</span>% di zona kontrol. Buffer 0–2 km justru mencatat <span class="isi" data-isi="h_b1_1620">–</span>%, lebih tinggi daripada <span class="isi" data-isi="h_b1_1416">–</span>% pada periode 2014–2016.</p>
+      <p>Kematian tegakan yang tertunda di tepi bekas kebakaran, akses lahan yang terbuka, dan kebakaran 2019 diduga mendorong perluasan ini (Gaveau dkk., 2016; Adrianto dkk., 2019). Konversi langsung hutan menjadi budidaya pada lintasan 2014–2016–2020 mencapai <span class="isi" data-isi="konv_kl">–</span>% hutan 2014 di zona kluster, dibandingkan <span class="isi" data-isi="konv_ko">–</span>% di zona kontrol.</p>
+      <div class="grafik-kecil"><canvas id="g-cerita-lintasan"></canvas></div>
+    </div>
+    <div class="langkah" data-langkah="h-jarak">
+      <h3>Peluang kehilangan hutan menurun seiring jarak dari kluster</h3>
+      <p>Pada piksel sampel, odds kehilangan hutan berkurang dengan faktor <span class="isi" data-isi="or_km_1416">–</span> per km pada 2014–2016 dan <span class="isi" data-isi="or_km_1620">–</span> per km pada 2016–2020. Asosiasi 2014–2016 bertahan setelah gambut, elevasi, lereng, tutupan pohon 2000, dan jarak ke jalan dikendalikan (OR <span class="isi" data-isi="or_inti_1416">–</span> per km; p = <span class="isi" data-isi="p_inti_1416">–</span>).</p>
+      <p>Asosiasi 2016–2020 tidak bertahan dengan respons GLC-FCS30D (OR <span class="isi" data-isi="or_inti_1620">–</span>; p = <span class="isi" data-isi="p_inti_1620">–</span>).</p>
+      <div class="grafik-kecil"><canvas id="g-cerita-jarak"></canvas></div>
+    </div>
+    <div class="langkah" data-langkah="h-cem">
+      <h3>Penyetaraan kovariat memperkecil selisih kluster dan kontrol</h3>
+      <p>Sesudah zona kluster dipasangkan dengan piksel kontrol yang setara secara biofisik melalui CEM, kehilangan hutan kontrol naik menjadi <span class="isi" data-isi="cem_ko_1416">–</span>% pada 2014–2016. Selisih kluster terhadap kontrol menyempit menjadi <span class="isi" data-isi="cem_sel_1416">–</span> poin persentase (OR <span class="isi" data-isi="cem_or_1416">–</span>; SK 95% <span class="isi" data-isi="cem_orci_1416">–</span>).</p>
+      <p>Pada 2016–2020, selisih <span class="isi" data-isi="cem_sel_1620">–</span> poin persentase tidak berbeda nyata dari nol (SK 95% <span class="isi" data-isi="cem_ci_1620">–</span>). Kluster kebakaran 2015 terkonsentrasi di dataran rendah yang sejak awal rentan terhadap alih fungsi, sehingga hasil ini menunjukkan asosiasi spasial, bukan hubungan sebab-akibat.</p>
+    </div>
+    <div class="langkah" data-langkah="h-validasi">
+      <h3>Kelas perubahan hutan pada peta GLC-FCS30D hampir selalu keliru</h3>
+      <p>Terhadap subset emas, akurasi pengguna kelas hutan tetap mencapai <span class="isi" data-isi="ua_11">–</span>, sedangkan kelas perubahan hutan hanya <span class="isi" data-isi="ua_13">–</span> (rumput/veg. jarang), <span class="isi" data-isi="ua_14">–</span> (budidaya), dan <span class="isi" data-isi="ua_15">–</span> (lahan basah). Luas kehilangan hutan pada kelas perubahan terkoreksi menjadi <span class="isi" data-isi="olof_hilang">–</span> juta ha dari <span class="isi" data-isi="olof_peta">–</span> juta ha pada peta (Olofsson dkk., 2014).</p>
+      <p>Kesepakatan label VLM dengan label penulis rendah (κ = <span class="isi" data-isi="kappa_vlm">–</span>), sehingga VLM belum dapat menggantikan interpretasi manusia.</p>
+      <div class="grafik-kecil"><canvas id="g-cerita-olofsson"></canvas></div>
+    </div>
+  </div>
+  <div class="media">
+    <div class="peta" id="peta-hasil"></div>
+    <div class="legenda-cerita" id="leg-hasil"></div>
+  </div>
+</section>
+
+<!-- ============ KESIMPULAN ============ -->
+<section class="narasi" id="kesimpulan">
+  <div class="bab-label">Penutup</div>
+  <h2>Kesimpulan</h2>
+  <p>Berdasarkan tujuan dan hasil penelitian, dapat disimpulkan bahwa:</p>
+  <ol>
+    <li>Titik api VIIRS tahun 2015 di Kalimantan berjumlah <span class="isi" data-isi="n_titik">–</span> titik setelah penyaringan dengan sebaran yang mengelompok. DBSCAN dengan ε = <span class="isi" data-isi="eps">–</span> m dan MinPts = <span class="isi" data-isi="minpts">–</span> membentuk <span class="isi" data-isi="n_kluster">–</span> kluster yang mencakup <span class="isi" data-isi="pct_bakar_kluster">–</span>% luas terbakar MCD64A1 tahun 2015.</li>
+    <li>Pada periode 2014–2016, kehilangan hutan tertinggi terjadi di zona kluster (<span class="isi" data-isi="h_kl_1416">–</span>%), menurun pada buffer 0–10 km, dan terendah di zona kontrol (<span class="isi" data-isi="h_ko_1416">–</span>%).</li>
+    <li>Pada periode 2016–2020, selisih zona kluster (<span class="isi" data-isi="h_kl_1620">–</span>%) dan kontrol (<span class="isi" data-isi="h_ko_1620">–</span>%) menyempit, sedangkan seluruh buffer 0–10 km mencatat kehilangan yang lebih tinggi daripada periode 2014–2016.</li>
+    <li>H0 ditolak pada kedua periode, dan kehilangan hutan menurun seiring pertambahan jarak dari kluster. Asosiasi 2014–2016 bertahan setelah pengendalian kovariat, sedangkan asosiasi 2016–2020 bergantung pada produk kehilangan hutan yang digunakan. Hasil ini menunjukkan asosiasi spasial, bukan hubungan sebab-akibat.</li>
+    <li>Kelas hutan tetap pada peta cukup akurat, sedangkan kelas perubahan hutan 2014–2016 hampir selalu salah. Luas kehilangan hutan pada peta melebih-lebihkan kehilangan hutan, sedangkan arah perbedaan antarzona didukung oleh Hansen GFC dan MCD64A1. Interpretasi berbantuan VLM belum dapat menggantikan interpretasi manusia (κ = <span class="isi" data-isi="kappa_vlm">–</span>).</li>
+  </ol>
+  <p><a class="tombol" href="geoportal.html">Jelajahi Geoportal</a></p>
+
+  <h3>Daftar Pustaka</h3>
+  <div class="pustaka">
+    <p>Adrianto, H. A., Spracklen, D. V., &amp; Arnold, S. R. (2019). Relationship between fire and forest cover loss in Riau Province, Indonesia between 2001 and 2012. <i>Forests</i>.</p>
+    <p>Alf-Anas. (2023). batas-administrasi-indonesia: Batas administrasi Indonesia (provinsi, kabupaten/kota, kecamatan, desa) [Repositori GitHub; pembaruan 13 Juni 2023]. https://github.com/Alf-Anas/batas-administrasi-indonesia</p>
+    <p>Anthropic. (2026). Claude [Model bahasa-visual, diakses melalui antarmuka chat]. https://claude.ai</p>
+    <p>Dennis, R. A., Mayer, J., Applegate, G., Chokkalingam, U., Colfer, C. J. P., Kurniawan, I., dkk. (2005). Fire, people and pixels: Linking social science and remote sensing to understand underlying causes and impacts of fires in Indonesia. <i>Human Ecology, 33</i>(4), 465–504.</p>
+    <p>Ester, M., Kriegel, H.-P., Sander, J., &amp; Xu, X. (1996). A density-based algorithm for discovering clusters in large spatial databases with noise. Dalam <i>Proceedings of the Second International Conference on Knowledge Discovery and Data Mining (KDD-96)</i>. https://cdn.aaai.org/KDD/1996/KDD96-037.pdf</p>
+    <p>Farr, T. G., Rosen, P. A., Caro, E., Crippen, R., Duren, R., Hensley, S., dkk. (2007). The Shuttle Radar Topography Mission. <i>Reviews of Geophysics, 45</i>(2), RG2004. https://doi.org/10.1029/2005RG000183</p>
+    <p>Field, R. D., van der Werf, G. R., Fanin, T., Fetzer, E. J., Fuller, R., Jethva, H., Levy, R., Livesey, N. J., Luo, M., Torres, O., &amp; Worden, H. M. (2016). Indonesian fire activity and smoke pollution in 2015 show persistent nonlinear sensitivity to El Niño-induced drought. <i>Proceedings of the National Academy of Sciences, 113</i>.</p>
+    <p>Gaveau, D. L. A., Sheil, D., Husnayaen, Salim, M. A., Arjasakusuma, S., Ancrenaz, M., Pacheco, P., &amp; Meijaard, E. (2016). Rapid conversions and avoided deforestation: Examining four decades of industrial plantation expansion in Borneo. <i>Scientific Reports, 6</i>.</p>
+    <p>Giglio, L., Boschetti, L., Roy, D. P., Humber, M. L., &amp; Justice, C. O. (2018). The Collection 6 MODIS burned area mapping algorithm and product. <i>Remote Sensing of Environment, 217</i>, 72–85. https://doi.org/10.1016/j.rse.2018.08.005</p>
+    <p>Gorelick, N., Hancher, M., Dixon, M., Ilyushchenko, S., Thau, D., &amp; Moore, R. (2017). Google Earth Engine: Planetary-scale geospatial analysis for everyone. <i>Remote Sensing of Environment, 202</i>. https://doi.org/10.1016/j.rse.2017.06.031</p>
+    <p>Hansen, M. C., Potapov, P. V., Moore, R., Hancher, M., Turubanova, S. A., Tyukavina, A., Thau, D., Stehman, S. V., Goetz, S. J., Loveland, T. R., Kommareddy, A., Egorov, A., Chini, L., Justice, C. O., &amp; Townshend, J. R. G. (2013). High-resolution global maps of 21st-century forest cover change. <i>Science, 342</i>.</p>
+    <p>Hubert, L., &amp; Arabie, P. (1985). Comparing partitions. <i>Journal of Classification, 2</i>(1), 193–218. https://doi.org/10.1007/BF01908075</p>
+    <p>Iacus, S. M., King, G., &amp; Porro, G. (2012). Causal inference without balance checking: Coarsened exact matching. <i>Political Analysis, 20</i>(1), 1–24. https://doi.org/10.1093/pan/mpr013</p>
+    <p>Jain, A. K. (2010). Data clustering: 50 years beyond K-means. <i>Pattern Recognition Letters, 31</i>(8).</p>
+    <p>Kumalawati, R., Yuliarti, A., Raharjo, J. T., Rijanta, Susanti, A., Saputra, E., Budiman, P. W., Pratomo, R. A., Murliawan, K. H., Danarto, W. P., Muhtar, G. A., &amp; Anggraini, R. N. (2023). Early detection of forest and land fires using hotspots data from S-NPP VIIRS satellite imagery recording in the new capital city location. <i>IOP Conference Series: Earth and Environmental Science</i>.</p>
+    <p>Meijer, J. R., Huijbregts, M. A. J., Schotten, K. C. G. J., &amp; Schipper, A. M. (2018). Global patterns of current and future road infrastructure. <i>Environmental Research Letters, 13</i>(6), 064006. https://doi.org/10.1088/1748-9326/aabd42</p>
+    <p>Melton, J. R., Chan, E., Millard, K., Fortier, M., Winton, R. S., Martín-López, J. M., Cadillo-Quiroz, H., Kidd, D., &amp; Verchot, L. V. (2022). A map of global peatland extent created using machine learning (Peat-ML). <i>Geoscientific Model Development, 15</i>(12), 4709–4738. https://doi.org/10.5194/gmd-15-4709-2022</p>
+    <p>Nikonovas, T., Spessa, A., Doerr, S. H., Clay, G. D., &amp; Mezbahuddin, S. (2020). Near-complete loss of fire-resistant primary tropical forest cover in Sumatra and Kalimantan. <i>Communications Earth &amp; Environment, 1</i>(1), 65. https://doi.org/10.1038/s43247-020-00069-4</p>
+    <p>Olofsson, P., Foody, G. M., Herold, M., Stehman, S. V., Woodcock, C. E., &amp; Wulder, M. A. (2014). Good practices for estimating area and assessing accuracy of land change. <i>Remote Sensing of Environment, 148</i>, 42–57. https://doi.org/10.1016/j.rse.2014.02.015</p>
+    <p>Rezainy, A., Syaufina, L., &amp; Sitanggang, I. S. (2020). Pemetaan daerah rawan kebakaran di lahan gambut berdasarkan pola sekuens titik panas di Kabupaten Pulang Pisau Kalimantan Tengah. <i>Jurnal Pengelolaan Sumber Daya Alam dan Lingkungan, 10</i>(1), 66–76. http://dx.doi.org/10.29244/jpsl.10.1.66-76</p>
+    <p>Schroeder, W., Oliva, P., Giglio, L., &amp; Csiszar, I. A. (2014). The new VIIRS 375 m active fire detection data product: Algorithm description and initial assessment. <i>Remote Sensing of Environment, 143</i>, 85–96. https://doi.org/10.1016/j.rse.2013.12.008</p>
+    <p>Sloan, S., Locatelli, B., Wooster, M. J., &amp; Gaveau, D. L. A. (2017). Fire activity in Borneo driven by industrial land conversion and drought during El Niño periods, 1982–2010. <i>Global Environmental Change, 47</i>, 95–109. https://doi.org/10.1016/j.gloenvcha.2017.10.001</p>
+    <p>Zhang, X., Zhao, T., Xu, H., Liu, W., Wang, J., Chen, X., &amp; Liu, L. (2024). GLC_FCS30D: The first global 30 m land-cover dynamics monitoring product with a fine classification system for the period from 1985 to 2022 generated using dense-time-series Landsat imagery and the continuous change-detection method. <i>Earth System Science Data, 16</i>, 1353–1381. https://doi.org/10.5194/essd-16-1353-2024</p>
+  </div>
+</section>
+
+<footer class="kaki">
+  Data: titik api VIIRS S-NPP (Schroeder dkk., 2014), GLC-FCS30D (Zhang dkk., 2024), Hansen GFC v1.13 (Hansen dkk., 2013), MODIS MCD64A1 (Giglio dkk., 2018), Peat-ML (Melton dkk., 2022), SRTM (Farr dkk., 2007), GRIP4 (Meijer dkk., 2018), batas provinsi (Alf-Anas, 2023).<br>
+  Basemap: EOX Terrain Light dan label (data © OpenStreetMap contributors dan lainnya, rendering © EOX), OpenTopoMap (CC-BY-SA), Sentinel-2 cloudless 2016 oleh EOX (CC BY 4.0); hillshade dari AWS Terrain Tiles. Dibuat dengan Leaflet dan Chart.js.
+</footer>
+
+<script src="assets/vendor/leaflet/leaflet.js"></script>
+<script src="assets/vendor/chartjs/chart.umd.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/story.js"></script>
+</body>
+</html>

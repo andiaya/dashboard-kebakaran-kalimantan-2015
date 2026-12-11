@@ -1,0 +1,10 @@
+__pycache__/
+*.zip
+drive_config.json
+.DS_Store
+.env
+*.env
+.ipynb_checkpoints/
+*.pem
+credentials*.json
+service_account*.json

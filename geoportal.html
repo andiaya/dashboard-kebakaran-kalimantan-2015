@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geoportal: Kebakaran 2015 dan Tutupan Lahan Kalimantan</title>
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="judul">Kebakaran 2015 dan Tutupan Lahan Kalimantan</div>
+  <div class="tab-nav"><a href="index.html">Cerita</a><a href="geoportal.html" class="aktif">Geoportal</a></div>
+</nav>
+
+<main class="portal">
+  <div class="bar-atas">
+    <h1>Geoportal Kebakaran 2015</h1>
+    <div class="filter">
+      <label>Periode <select id="f-periode"><option value="2014-2016">2014–2016</option><option value="2016-2020">2016–2020</option></select></label>
+      <label>Bulan titik api <select id="f-bulan"><option value="0">Semua</option></select></label>
+      <label>Basemap <select id="f-dasar"></select></label>
+    </div>
+  </div>
+
+  <div class="isi-portal">
+    <!-- baris 1: KPI -->
+    <section class="kpi-strip" id="kpi-utama">
+      <div class="kpi"><div class="lbl">Titik api 2015</div><div class="nilai skeleton" id="k-titik">000.000</div><div class="delta" id="k-titik-d">&nbsp;</div><canvas class="spark" id="k-titik-s"></canvas></div>
+      <div class="kpi"><div class="lbl">Hutan hilang, kluster</div><div class="nilai skeleton" id="k-hkl">0,00%</div><div class="delta" id="k-hkl-d">&nbsp;</div></div>
+      <div class="kpi"><div class="lbl">Hutan hilang, 0–2 km</div><div class="nilai skeleton" id="k-hb1">0,00%</div><div class="delta" id="k-hb1-d">&nbsp;</div></div>
+      <div class="kpi"><div class="lbl">Rasio odds kluster</div><div class="nilai skeleton" id="k-or">00,00</div><div class="delta" id="k-or-d">&nbsp;</div></div>
+      <div class="kpi"><div class="lbl">OR per km</div><div class="nilai skeleton" id="k-km">0,0000</div><div class="delta" id="k-km-d">&nbsp;</div></div>
+    </section>
+
+    <!-- baris 2: peta + rincian -->
+    <section class="baris-2">
+      <div class="panel rapat">
+        <div class="kepala-panel"><h2>Peta</h2>
+          <div class="kontrol">
+            <label class="slider">Simbol kluster <select id="f-simbol"><option value="polos">Polos</option><option value="hilang">% hutan hilang</option><option value="titik">Jumlah titik</option></select></label>
+            <button class="tombol-kecil" id="b-perbesar" title="Perbesar peta">Perbesar</button>
+          </div>
+        </div>
+        <div class="peta-portal" id="peta-utama"></div>
+      </div>
+      <div class="panel">
+        <div class="wadah-grafik"><canvas id="g-zona"></canvas></div>
+      </div>
+    </section>
+
+    <!-- baris 3: tabel kluster -->
+    <section class="panel rapat">
+      <div class="kepala-panel"><h2>Kluster titik api</h2>
+        <div class="kontrol"><input type="search" id="cari-kluster" placeholder="Cari ID kluster" aria-label="Cari ID kluster"></div>
+      </div>
+      <div id="tabel-kluster"></div>
+    </section>
+
+    <!-- sub-tab -->
+    <div class="sub-tab" role="tablist">
+      <button class="aktif" data-tab="uji" role="tab">Uji statistik</button>
+      <button data-tab="dbscan" role="tab">Demo DBSCAN</button>
+      <button data-tab="validasi" role="tab">Validasi</button>
+    </div>
+
+    <!-- tab: uji statistik -->
+    <section class="isi-tab aktif" id="tab-uji">
+      <div class="baris-2">
+        <div class="panel"><div class="wadah-grafik"><canvas id="g-jarak"></canvas></div></div>
+        <div class="panel"><div class="wadah-grafik"><canvas id="g-or"></canvas></div></div>
+      </div>
+      <div class="baris-2">
+        <div class="panel"><div class="wadah-grafik"><canvas id="g-lintasan"></canvas></div></div>
+        <div class="panel"><div class="wadah-grafik"><canvas id="g-tri"></canvas></div></div>
+      </div>
+      <div class="panel rapat"><div class="kepala-panel"><h2>Regresi logistik, galat baku klaster-blok</h2></div><div id="tabel-logit"></div></div>
+      <div class="baris-2">
+        <div class="panel rapat"><div class="kepala-panel"><h2>Coarsened exact matching</h2></div><div id="tabel-cem"></div></div>
+        <div class="panel rapat"><div class="kepala-panel"><h2>Moran's I residual</h2></div><div id="tabel-moran"></div></div>
+      </div>
+    </section>
+
+    <!-- tab: demo DBSCAN -->
+    <section class="isi-tab" id="tab-dbscan">
+      <div class="panel rapat">
+        <div class="kepala-panel"><h2>Parameter</h2>
+          <div class="kontrol">
+            <label class="slider">Area <select id="d-area"></select></label>
+            <label class="slider">ε <input type="range" id="d-eps" min="300" max="5000" step="100" value="1500"><output id="d-eps-o">1.500 m</output></label>
+            <label class="slider">MinPts <input type="range" id="d-min" min="3" max="50" step="1" value="10"><output id="d-min-o">10</output></label>
+            <label class="slider"><input type="checkbox" id="d-notebook"> Label notebook</label>
+            <button class="tombol-kecil" id="d-reset">Parameter notebook</button>
+            <button class="tombol-kecil utama" id="d-jalan">Jalankan</button>
+          </div>
+        </div>
+      </div>
+      <section class="kpi-strip">
+        <div class="kpi"><div class="lbl">Kluster</div><div class="nilai" id="d-k">–</div><div class="delta" id="d-k-d">&nbsp;</div></div>
+        <div class="kpi"><div class="lbl">Noise</div><div class="nilai" id="d-n">–</div><div class="delta" id="d-n-d">&nbsp;</div></div>
+        <div class="kpi"><div class="lbl">Kluster terbesar</div><div class="nilai" id="d-b">–</div><div class="delta" id="d-b-d">&nbsp;</div></div>
+        <div class="kpi"><div class="lbl">ARI vs notebook</div><div class="nilai" id="d-ari">–</div><div class="delta" id="d-ari-d">&nbsp;</div></div>
+        <div class="kpi"><div class="lbl">Waktu proses</div><div class="nilai" id="d-t">–</div><div class="delta" id="d-t-d">&nbsp;</div></div>
+      </section>
+      <div class="baris-2">
+        <div class="panel rapat"><div class="peta-portal" id="peta-dbscan"></div></div>
+        <div class="panel"><div class="wadah-grafik"><canvas id="g-dbscan"></canvas></div></div>
+      </div>
+    </section>
+
+    <!-- tab: validasi -->
+    <section class="isi-tab" id="tab-validasi">
+      <section class="kpi-strip">
+        <div class="kpi"><div class="lbl">Titik validasi</div><div class="nilai" id="v-n">–</div><div class="delta" id="v-n-d">&nbsp;</div></div>
+        <div class="kpi"><div class="lbl">Kesesuaian peta</div><div class="nilai" id="v-oa">–</div><div class="delta" id="v-oa-d">&nbsp;</div></div>
+        <div class="kpi"><div class="lbl">UA hutan tetap</div><div class="nilai" id="v-ua">–</div><div class="delta" id="v-ua-d">&nbsp;</div></div>
+        <div class="kpi"><div class="lbl">κ VLM–penulis</div><div class="nilai" id="v-k">–</div><div class="delta" id="v-k-d">&nbsp;</div></div>
+        <div class="kpi"><div class="lbl">Hilang terkoreksi</div><div class="nilai" id="v-o">–</div><div class="delta" id="v-o-d">&nbsp;</div></div>
+      </section>
+      <div class="baris-2">
+        <div class="panel rapat"><div class="peta-portal" id="peta-validasi"></div></div>
+        <div class="panel rapat detail-titik" id="detail-titik"><div class="kosong">Pilih titik pada peta atau tabel</div></div>
+      </div>
+      <div class="panel rapat">
+        <div class="kepala-panel"><h2>Titik validasi</h2>
+          <div class="kontrol">
+            <select id="v-f-kelas" aria-label="Kelas peta"><option value="">Semua kelas peta</option></select>
+            <select id="v-f-status" aria-label="Status"><option value="">Semua status</option><option value="1">Sesuai</option><option value="0">Tidak sesuai</option><option value="-">Tak dapat ditentukan</option></select>
+            <input type="search" id="v-cari" placeholder="Cari ID titik" aria-label="Cari ID titik">
+          </div>
+        </div>
+        <div id="tabel-validasi"></div>
+      </div>
+      <div class="baris-2">
+        <div class="panel"><div class="wadah-grafik"><canvas id="g-olofsson"></canvas></div></div>
+        <div class="panel"><div class="wadah-grafik"><canvas id="g-ua"></canvas></div></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="assets/vendor/leaflet/leaflet.js"></script>
+<script src="assets/vendor/chartjs/chart.umd.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/dbscan.js"></script>
+<script src="assets/js/geoportal.js"></script>
+</body>
+</html>

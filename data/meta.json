@@ -1,0 +1,669 @@
+{
+ "dibuat": "2026-12-11T11:47:23",
+ "sumber": "/content/drive/MyDrive/kalimantan_hotspot",
+ "berkas_hilang": [],
+ "parameter": {
+  "crs_analisis": "+proj=aea +lat_0=0 +lon_0=114 +lat_1=-2 +lat_2=5 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs",
+  "crs_nama": "Albers Equal Area Kalimantan (lon_0=114, lat_1=-2, lat_2=5, WGS84)",
+  "glc_asset": "projects/sat-io/open-datasets/GLC-FCS30D/annual",
+  "tahun": {
+   "t0": 2014,
+   "t1": 2016,
+   "t2": 2020
+  },
+  "tahun_api": 2015,
+  "sumber_titik": "gee",
+  "tile_deg": 1.0,
+  "conf_lolos": [
+   "n",
+   "h"
+  ],
+  "filter_temporal": true,
+  "hansen_asset": "UMD/hansen/global_forest_change_2025_v1_13",
+  "mcd64_asset": "MODIS/061/MCD64A1",
+  "peat_asset": "projects/sat-io/open-datasets/ML-GLOBAL-PEATLAND-EXTENT",
+  "jalan_asset": "projects/sat-io/open-datasets/GRIP4/South-East-Asia",
+  "dem_asset": "USGS/SRTMGL1_003",
+  "_diperbarui": "2026-12-06T11:30:19",
+  "sumber_batas": "github.com/Alf-Anas/batas-administrasi-indonesia (Provinsi SHP, pembaruan 13 Juni 2023)",
+  "n_tile": 73,
+  "firms_sumber": "projects/sat-io/open-datasets/VIIRS/VNP14IMGTDL_NRT_2015",
+  "firms_tanggal_akses": "2026-12-06",
+  "n_titik_mentah": 361350,
+  "filter_type": "type = 0 diterapkan",
+  "n_titik_kalimantan": 336597,
+  "sens_eps": [
+   1000,
+   1500,
+   2000,
+   3000
+  ],
+  "sens_minpts": [
+   5,
+   10,
+   20
+  ],
+  "hdbscan": {
+   "eps_m": null,
+   "minPts": 10,
+   "n_kluster": 4271,
+   "pct_noise": 24.97,
+   "kluster_terbesar": 6747,
+   "median_ukuran": 25.0,
+   "pct_titik_di_10_kluster_terbesar": 7.35,
+   "metode": "HDBSCAN",
+   "ARI_vs_DBSCAN_terpilih": 0.08969067671673202
+  },
+  "eps_m": 1500,
+  "minpts": 10,
+  "dbscan_terpilih": {
+   "eps_m": 1500,
+   "minPts": 10,
+   "n_kluster": 2196,
+   "pct_noise": 11.99,
+   "kluster_terbesar": 40458,
+   "median_ukuran": 20.0,
+   "pct_titik_di_10_kluster_terbesar": 43.8
+  },
+  "dbscan_impl": "DBSCAN berpotongan (cKDTree + connected components), titik tepi ke inti terdekat",
+  "metode_poligon": "buffer",
+  "n_poligon_kluster": 2196,
+  "kontrol_jarak_m": 10000,
+  "aset_klaster": [
+   "inline_4b8dda69"
+  ],
+  "glc_band": {
+   "2014": "b15",
+   "2016": "b17",
+   "2020": "b21"
+  },
+  "reklasifikasi": {
+   "1": [
+    51,
+    52,
+    61,
+    62,
+    71,
+    72,
+    81,
+    82,
+    91,
+    92
+   ],
+   "2": [
+    120,
+    121,
+    122
+   ],
+   "3": [
+    130,
+    140,
+    150,
+    152,
+    153
+   ],
+   "4": [
+    10,
+    11,
+    12,
+    20
+   ],
+   "5": [
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187
+   ],
+   "6": [
+    190
+   ],
+   "7": [
+    200,
+    201,
+    202
+   ],
+   "8": [
+    210
+   ]
+  },
+  "triangulasi": {
+   "pct_terbakar_zona_kluster": 13.2,
+   "pct_terbakar_kontrol": 0.01,
+   "bagian_terbakar_dalam_kluster_pct": 88.71
+  },
+  "jarak_maks_m": 50000,
+  "n_sampel": 20000,
+  "seed": 42,
+  "alokasi_sampel": "proporsional luas hutan per tile",
+  "thin_m": 500,
+  "n_sampel_akhir_1416": 20000,
+  "n_sampel_tipis_1416": 19910,
+  "n_sampel_akhir_1620": 20000,
+  "n_sampel_tipis_1620": 19906,
+  "blok_cluster_robust_m": 5000,
+  "cem_n_bin": 5,
+  "kelas_validasi": [
+   11,
+   13,
+   14,
+   15
+  ],
+  "n_validasi_per_kelas": 50,
+  "selesai": "2026-12-06",
+  "buffer_n": 5,
+  "buffer_jarak_m": 2000,
+  "kovariat_inti": [
+   "gambut_10",
+   "elev_100m",
+   "lereng_deg"
+  ],
+  "kovariat_lengkap": [
+   "gambut_10",
+   "elev_100m",
+   "lereng_deg",
+   "tc2000",
+   "jarak_jalan_km"
+  ],
+  "blok_sensitivitas_m": [
+   2500,
+   5000,
+   10000
+  ],
+  "vlm_chip_m": 1500,
+  "vlm_bulan_kering": "(6, 10)",
+  "vlm_n_gold_per_kelas": 15,
+  "vlm_nicfi": false,
+  "vlm_panel_mode": "both",
+  "vlm_ablasi": [
+   {
+    "mode": "both753",
+    "n": 60,
+    "kappa_transisi": 0.43,
+    "CI95_bawah": 0.308,
+    "CI95_atas": 0.559,
+    "setuju_transisi": 0.533,
+    "setuju_2016": 0.567,
+    "selisih_vs_both": 0.034,
+    "selisih_CI95": "[-0.003, 0.093]"
+   },
+   {
+    "mode": "rgb",
+    "n": 60,
+    "kappa_transisi": 0.397,
+    "CI95_bawah": 0.269,
+    "CI95_atas": 0.522,
+    "setuju_transisi": 0.5,
+    "setuju_2016": 0.567,
+    "selisih_vs_both": 0.001,
+    "selisih_CI95": "[-0.108, 0.102]"
+   },
+   {
+    "mode": "both",
+    "n": 60,
+    "kappa_transisi": 0.396,
+    "CI95_bawah": 0.267,
+    "CI95_atas": 0.526,
+    "setuju_transisi": 0.5,
+    "setuju_2016": 0.567,
+    "selisih_vs_both": null,
+    "selisih_CI95": null
+   },
+   {
+    "mode": "654",
+    "n": 60,
+    "kappa_transisi": 0.339,
+    "CI95_bawah": 0.212,
+    "CI95_atas": 0.461,
+    "setuju_transisi": 0.433,
+    "setuju_2016": 0.5,
+    "selisih_vs_both": -0.057,
+    "selisih_CI95": "[-0.184, 0.064]"
+   }
+  ],
+  "vlm_ablasi_saran": "both",
+  "vlm_kappa_transisi": 0.4274,
+  "vlm_kappa_2014": 0.4076,
+  "vlm_kappa_2016": 0.4809,
+  "vlm_keputusan": "tolak",
+  "wasit_hansen": [
+   {
+    "referensi": "hilang_1516",
+    "pelabel": "manusia (emas)",
+    "n": 59,
+    "setuju": 0.831,
+    "kappa": 0.478,
+    "sensitivitas": 0.538,
+    "presisi": 0.636,
+    "hilang_menurut_label": 11,
+    "hilang_menurut_hansen": 13
+   },
+   {
+    "referensi": "hilang_1516",
+    "pelabel": "VLM (emas)",
+    "n": 53,
+    "setuju": 0.811,
+    "kappa": 0.384,
+    "sensitivitas": 0.5,
+    "presisi": 0.5,
+    "hilang_menurut_label": 10,
+    "hilang_menurut_hansen": 10
+   },
+   {
+    "referensi": "hilang_1516",
+    "pelabel": "peta GLC-FCS30D (emas)",
+    "n": 59,
+    "setuju": 0.475,
+    "kappa": 0.176,
+    "sensitivitas": 1.0,
+    "presisi": 0.295,
+    "hilang_menurut_label": 44,
+    "hilang_menurut_hansen": 13
+   },
+   {
+    "referensi": "hilang_1516",
+    "pelabel": "VLM (200 titik)",
+    "n": 181,
+    "setuju": 0.823,
+    "kappa": 0.446,
+    "sensitivitas": 0.513,
+    "presisi": 0.606,
+    "hilang_menurut_label": 33,
+    "hilang_menurut_hansen": 39
+   },
+   {
+    "referensi": "hilang_1516",
+    "pelabel": "peta (200 titik)",
+    "n": 200,
+    "setuju": 0.445,
+    "kappa": 0.129,
+    "sensitivitas": 0.933,
+    "presisi": 0.28,
+    "hilang_menurut_label": 150,
+    "hilang_menurut_hansen": 45
+   },
+   {
+    "referensi": "hilang_1416",
+    "pelabel": "manusia (emas)",
+    "n": 59,
+    "setuju": 0.78,
+    "kappa": 0.417,
+    "sensitivitas": 0.444,
+    "presisi": 0.727,
+    "hilang_menurut_label": 11,
+    "hilang_menurut_hansen": 18
+   },
+   {
+    "referensi": "hilang_1416",
+    "pelabel": "VLM (emas)",
+    "n": 53,
+    "setuju": 0.736,
+    "kappa": 0.252,
+    "sensitivitas": 0.357,
+    "presisi": 0.5,
+    "hilang_menurut_label": 10,
+    "hilang_menurut_hansen": 14
+   },
+   {
+    "referensi": "hilang_1416",
+    "pelabel": "peta GLC-FCS30D (emas)",
+    "n": 59,
+    "setuju": 0.559,
+    "kappa": 0.26,
+    "sensitivitas": 1.0,
+    "presisi": 0.409,
+    "hilang_menurut_label": 44,
+    "hilang_menurut_hansen": 18
+   },
+   {
+    "referensi": "hilang_1416",
+    "pelabel": "VLM (200 titik)",
+    "n": 181,
+    "setuju": 0.757,
+    "kappa": 0.327,
+    "sensitivitas": 0.392,
+    "presisi": 0.606,
+    "hilang_menurut_label": 33,
+    "hilang_menurut_hansen": 51
+   },
+   {
+    "referensi": "hilang_1416",
+    "pelabel": "peta (200 titik)",
+    "n": 200,
+    "setuju": 0.5,
+    "kappa": 0.174,
+    "sensitivitas": 0.931,
+    "presisi": 0.36,
+    "hilang_menurut_label": 150,
+    "hilang_menurut_hansen": 58
+   }
+  ],
+  "wasit_mcnemar_p": 0.6875,
+  "vlm_tanpa_verifikasi": true,
+  "vlm_kappa_saat_dipakai": 0.4274,
+  "kappa": 0.1083,
+  "akurasi_keseluruhan": 0.2032,
+  "akurasi_berbobot_luas": 0.6343,
+  "akurasi_olofsson": 0.384,
+  "uji_respons_hansen": [
+   {
+    "periode": "2014-2016",
+    "spesifikasi": "jarak saja",
+    "respons": "GLC-FCS30D (G1b)",
+    "subset": "semua",
+    "n": 20000,
+    "prevalensi": 0.0222,
+    "OR_per_km": 0.8845,
+    "OR_CI95_robust": "0.8606–0.9091",
+    "p_robust": 1.801532950747288e-18
+   },
+   {
+    "periode": "2014-2016",
+    "spesifikasi": "inti",
+    "respons": "GLC-FCS30D (G1b)",
+    "subset": "semua",
+    "n": 20000,
+    "prevalensi": 0.0222,
+    "OR_per_km": 0.9593,
+    "OR_CI95_robust": "0.9303–0.9891",
+    "p_robust": 0.007870553262738155
+   },
+   {
+    "periode": "2014-2016",
+    "spesifikasi": "jarak saja",
+    "respons": "Hansen lossyear 2015–2016",
+    "subset": "semua",
+    "n": 20000,
+    "prevalensi": 0.0424,
+    "OR_per_km": 0.8556,
+    "OR_CI95_robust": "0.8340–0.8777",
+    "p_robust": 4.7672037888941655e-33
+   },
+   {
+    "periode": "2014-2016",
+    "spesifikasi": "inti",
+    "respons": "Hansen lossyear 2015–2016",
+    "subset": "semua",
+    "n": 20000,
+    "prevalensi": 0.0424,
+    "OR_per_km": 0.8915,
+    "OR_CI95_robust": "0.8674–0.9163",
+    "p_robust": 2.31844033571978e-16
+   },
+   {
+    "periode": "2014-2016",
+    "spesifikasi": "jarak saja",
+    "respons": "Hansen lossyear 2015–2016",
+    "subset": "berpohon menurut Hansen",
+    "n": 16623,
+    "prevalensi": 0.049,
+    "OR_per_km": 0.8395,
+    "OR_CI95_robust": "0.8166–0.8631",
+    "p_robust": 3.737520658584604e-35
+   },
+   {
+    "periode": "2014-2016",
+    "spesifikasi": "inti",
+    "respons": "Hansen lossyear 2015–2016",
+    "subset": "berpohon menurut Hansen",
+    "n": 16623,
+    "prevalensi": 0.049,
+    "OR_per_km": 0.8828,
+    "OR_CI95_robust": "0.8570–0.9093",
+    "p_robust": 1.635783537554687e-16
+   },
+   {
+    "periode": "2014-2016",
+    "spesifikasi": "jarak saja",
+    "respons": "Hansen lossyear 2014–2016",
+    "subset": "semua",
+    "n": 20000,
+    "prevalensi": 0.0549,
+    "OR_per_km": 0.874,
+    "OR_CI95_robust": "0.8572–0.8910",
+    "p_robust": 1.281147232565786e-42
+   },
+   {
+    "periode": "2014-2016",
+    "spesifikasi": "inti",
+    "respons": "Hansen lossyear 2014–2016",
+    "subset": "semua",
+    "n": 20000,
+    "prevalensi": 0.0549,
+    "OR_per_km": 0.9088,
+    "OR_CI95_robust": "0.8895–0.9285",
+    "p_robust": 2.1545828185045077e-18
+   },
+   {
+    "periode": "2014-2016",
+    "spesifikasi": "jarak saja",
+    "respons": "Hansen lossyear 2014–2016",
+    "subset": "berpohon menurut Hansen",
+    "n": 16854,
+    "prevalensi": 0.062,
+    "OR_per_km": 0.8597,
+    "OR_CI95_robust": "0.8418–0.8780",
+    "p_robust": 6.712156040836759e-45
+   },
+   {
+    "periode": "2014-2016",
+    "spesifikasi": "inti",
+    "respons": "Hansen lossyear 2014–2016",
+    "subset": "berpohon menurut Hansen",
+    "n": 16854,
+    "prevalensi": 0.062,
+    "OR_per_km": 0.9015,
+    "OR_CI95_robust": "0.8809–0.9225",
+    "p_robust": 1.3210186138189217e-18
+   },
+   {
+    "periode": "2016-2020",
+    "spesifikasi": "jarak saja",
+    "respons": "GLC-FCS30D (G1b)",
+    "subset": "semua",
+    "n": 20000,
+    "prevalensi": 0.0266,
+    "OR_per_km": 0.9308,
+    "OR_CI95_robust": "0.9189–0.9429",
+    "p_robust": 8.944565100425373e-28
+   },
+   {
+    "periode": "2016-2020",
+    "spesifikasi": "inti",
+    "respons": "GLC-FCS30D (G1b)",
+    "subset": "semua",
+    "n": 20000,
+    "prevalensi": 0.0266,
+    "OR_per_km": 1.0099,
+    "OR_CI95_robust": "0.9934–1.0267",
+    "p_robust": 0.24023759896340702
+   },
+   {
+    "periode": "2016-2020",
+    "spesifikasi": "jarak saja",
+    "respons": "Hansen lossyear 2017–2020",
+    "subset": "semua",
+    "n": 20000,
+    "prevalensi": 0.0399,
+    "OR_per_km": 0.9347,
+    "OR_CI95_robust": "0.9255–0.9441",
+    "p_robust": 2.631693558523068e-40
+   },
+   {
+    "periode": "2016-2020",
+    "spesifikasi": "inti",
+    "respons": "Hansen lossyear 2017–2020",
+    "subset": "semua",
+    "n": 20000,
+    "prevalensi": 0.0399,
+    "OR_per_km": 0.9683,
+    "OR_CI95_robust": "0.9554–0.9814",
+    "p_robust": 2.6861946172118354e-06
+   },
+   {
+    "periode": "2016-2020",
+    "spesifikasi": "jarak saja",
+    "respons": "Hansen lossyear 2017–2020",
+    "subset": "berpohon menurut Hansen",
+    "n": 15886,
+    "prevalensi": 0.0462,
+    "OR_per_km": 0.918,
+    "OR_CI95_robust": "0.9072–0.9289",
+    "p_robust": 1.437241346516926e-45
+   },
+   {
+    "periode": "2016-2020",
+    "spesifikasi": "inti",
+    "respons": "Hansen lossyear 2017–2020",
+    "subset": "berpohon menurut Hansen",
+    "n": 15886,
+    "prevalensi": 0.0462,
+    "OR_per_km": 0.9571,
+    "OR_CI95_robust": "0.9430–0.9714",
+    "p_robust": 7.139844086200747e-09
+   },
+   {
+    "periode": "2016-2020",
+    "spesifikasi": "jarak saja",
+    "respons": "Hansen lossyear 2016–2020",
+    "subset": "semua",
+    "n": 20000,
+    "prevalensi": 0.0609,
+    "OR_per_km": 0.916,
+    "OR_CI95_robust": "0.9063–0.9259",
+    "p_robust": 4.8821458908484575e-58
+   },
+   {
+    "periode": "2016-2020",
+    "spesifikasi": "inti",
+    "respons": "Hansen lossyear 2016–2020",
+    "subset": "semua",
+    "n": 20000,
+    "prevalensi": 0.0609,
+    "OR_per_km": 0.9497,
+    "OR_CI95_robust": "0.9373–0.9624",
+    "p_robust": 2.2370953968363493e-14
+   },
+   {
+    "periode": "2016-2020",
+    "spesifikasi": "jarak saja",
+    "respons": "Hansen lossyear 2016–2020",
+    "subset": "berpohon menurut Hansen",
+    "n": 16275,
+    "prevalensi": 0.069,
+    "OR_per_km": 0.8998,
+    "OR_CI95_robust": "0.8887–0.9111",
+    "p_robust": 4.99568684524512e-62
+   },
+   {
+    "periode": "2016-2020",
+    "spesifikasi": "inti",
+    "respons": "Hansen lossyear 2016–2020",
+    "subset": "berpohon menurut Hansen",
+    "n": 16275,
+    "prevalensi": 0.069,
+    "OR_per_km": 0.9391,
+    "OR_CI95_robust": "0.9254–0.9530",
+    "p_robust": 6.196463768945606e-17
+   }
+  ],
+  "olofsson_oa_transisi_campuran": 0.6343,
+  "olofsson_oa_3kat_campuran": 0.6373,
+  "olofsson_oa_transisi_emas_manusia": 0.7195,
+  "olofsson_oa_3kat_emas_manusia": 0.7232
+ },
+ "bounds": [
+  [
+   -4.943,
+   108.6
+  ],
+  [
+   4.408,
+   119.037
+  ]
+ ],
+ "n_titik": 336597,
+ "grid_res": 0.025,
+ "raster_bounds": [
+  [
+   -5.0,
+   108.0
+  ],
+  [
+   5.0,
+   120.0
+  ]
+ ],
+ "raster_crs": "EPSG:4326",
+ "kategori_ikhtisar": [
+  {
+   "nilai": 1,
+   "nama": "Hutan tetap",
+   "warna": "#2e7d32"
+  },
+  {
+   "nilai": 2,
+   "nama": "Hutan → rumput/veg. jarang",
+   "warna": "#c9a227"
+  },
+  {
+   "nilai": 3,
+   "nama": "Hutan → budidaya",
+   "warna": "#e8743b"
+  },
+  {
+   "nilai": 4,
+   "nama": "Hutan → lahan basah",
+   "warna": "#7b3f00"
+  },
+  {
+   "nilai": 5,
+   "nama": "Hutan → lainnya",
+   "warna": "#64748b"
+  }
+ ],
+ "kelas_hilang": {
+  "batas": [
+   0,
+   1,
+   2.5,
+   5,
+   10,
+   20,
+   40,
+   100
+  ],
+  "warna": [
+   "#ffffb2",
+   "#fed976",
+   "#feb24c",
+   "#fd8d3c",
+   "#fc4e2a",
+   "#e31a1c",
+   "#b10026"
+  ]
+ },
+ "kelas": {
+  "0": "Tidak terpetakan",
+  "1": "Hutan",
+  "2": "Semak/belukar",
+  "3": "Rumput/veg. jarang",
+  "4": "Budidaya/perkebunan",
+  "5": "Lahan basah",
+  "6": "Terbangun",
+  "7": "Lahan terbuka",
+  "8": "Badan air"
+ },
+ "gambar": [
+  "grafik_titik_bulanan",
+  "grafik_k_distance",
+  "grafik_pct_hilang_per_zona",
+  "grafik_proporsi_vs_jarak",
+  "grafik_triangulasi",
+  "peta_zona_analisis",
+  "peta_fraksi_hutan_hilang_2014_2016",
+  "peta_transisi_2014_2016"
+ ]
+}
